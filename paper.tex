@@ -1,0 +1,360 @@
+% The minima of the normalized Turan expression of Ferrers functions. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The minima of the normalized Turan expression of Ferrers functions}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[The normalized Tur\'an expression of Ferrers functions]{The minima of the normalized Tur\'an expression of
+Ferrers functions}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{33C05, 33C45, 26D15, 34C10}
+\keywords{Ferrers functions, Legendre polynomials, ultraspherical polynomials, Tur\'an type inequality}
+
+\begin{document}
+
+\begin{abstract}
+For a Ferrers function $P_\nu=\mathsf P_\nu^{-\mu}$ of degree $\nu$ and order $-\mu\le0$ consider
+$T=1-P_{\nu-1}P_{\nu+1}/P_\nu^2$. Its smallest value between two successive zeros of $P_\nu$ is the best constant in a
+Tur\'an type inequality. Baricz, Rudrappa and Singh proved in 2026 that $T$ has exactly one minimum point there, and that
+the minimum increases with $\nu$ if this point is negative. If the point is positive, they proved for $\mu\le1/2$ that the
+minimum decreases, and they conjectured the same for all $\mu$. We prove this conjecture. The main step is a lower bound
+for the integral of $P_\nu^2$ from the minimum point to $1$. It comes from a quadratic form in $P_\nu$ and $P_\nu'$ with a
+free parameter. We also show that the minimum points always move to the right. So the history of every minimum is known:
+it appears at the left end of the interval with the value $0$, grows until it sits at the origin with the value $1$, which
+happens when $\nu-\mu$ is an even integer, and then decreases to $0$ on its way to the right end.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $P_0,P_1,P_2,\dots$ be the Legendre polynomials. Tur\'an found that $P_n(x)^2\ge P_{n-1}(x)P_{n+1}(x)$ for
+$-1\le x\le1$, and Szeg\H{o} \cite{Sz} gave four proofs, one of which covers all ultraspherical polynomials, see
+\cite[Section 5]{Tu}. To measure the difference, we divide by $P_n(x)^2$ where this is not $0$, and look at
+$T_n=1-P_{n-1}P_{n+1}/P_n^2$. For $n=2$ and $n=3$ a short calculation gives
+\[
+  T_2(x)=\frac{1-x^4}{(1-3x^2)^2},\qquad T_3(x)=\frac{(1-x^2)(3+5x^4)}{4x^2(3-5x^2)^2}.
+\]
+The function $T_2$ tends to $+\infty$ at the zeros $\pm1/\sqrt3$ of $P_2$, and its smallest value between them is
+$T_2(0)=1$. The zeros of $P_3$ are $0$ and $\pm\sqrt{3/5}$. Between $0$ and $\sqrt{3/5}$ the smallest value of $T_3$ is
+$0.7959$, attained at $x=0.4656$ (rounded). For $n=2,\dots,6$ the smallest values between the two largest zeros of $P_n$
+are $1$, $0.7959$, $0.5661$, $0.4099$, $0.3067$. For $n=3,\dots,7$ the smallest values between the second and the third
+zero from the right are $0.7959$, $1$, $0.9180$, $0.7789$, $0.6483$. We show that such a sequence always increases to $1$
+and decreases afterwards, and that this is also true for the functions of nonintegral degree that lie between the
+polynomials.
+
+Let $\mu\ge0$ and $\nu>\mu$ be real. The \emph{Ferrers function of the first kind} of degree $\nu$ and order $-\mu$ is
+\begin{equation}\label{eq:def}
+  P_\nu(x)=\mathsf P_\nu^{-\mu}(x)=\frac1{\Gamma(\mu+1)}\Bigl(\frac{1-x}{1+x}\Bigr)^{\mu/2}
+  {}_2F_1\Bigl(\nu+1,-\nu;\mu+1;\frac{1-x}2\Bigr),\qquad -1<x<1,
+\end{equation}
+see \cite[(14.3.1)]{DLMF}. We keep $\mu$ fixed and do not show it in the notation. For $\mu=0$ and integral $\nu$ this is
+the Legendre polynomial. If $\nu-\mu=N$ is an integer, then $P_\nu(x)$ is $(1-x^2)^{\mu/2}$ times a multiple of the
+ultraspherical polynomial $C_N^{(\mu+1/2)}(x)$ \cite[(14.3.21)]{DLMF}. The function $P_\nu$ has exactly
+$\lceil\nu-\mu\rceil$ zeros in $(-1,1)$ \cite[\S14.16(ii)]{DLMF}, and they are simple. Let $\nu>\mu+1$, so that there are
+at least two zeros, and let $T_\nu=1-P_{\nu-1}P_{\nu+1}/P_\nu^2$.
+
+Baricz, Rudrappa and Singh \cite{BRS} proved that between two successive zeros of $P_\nu$ the function $T_\nu$ is positive
+and has exactly one minimum point $a$. The minimum $d=T_\nu(a)$ is the best constant in the inequality
+$P_\nu^2-P_{\nu-1}P_{\nu+1}\ge d\,P_\nu^2$ between these zeros. As long as $\nu-\mu$ does not pass an integer, $a$ and $d$
+are smooth functions of $\nu$. By \cite[Theorem 2.2]{BRS} we have $d'(\nu)>0$ if $a<0$, and $d'(\nu)<0$ if $a>0$ and
+$\mu\le1/2$. On the basis of numerical experiments the authors conjecture after this theorem that $d'(\nu)$ and $a$ have
+opposite signs for all $\mu\ge0$. The open case is $\mu>1/2$ and $a>0$. For the Bessel functions of the first kind the
+corresponding minima decrease with the order, as Akta\c{s} and Baricz \cite{AB} showed.
+
+\begin{theorem}\label{thm:main}
+Let $\mu\ge0$ and $\nu>\mu+1$. Let $a$ be the minimum point of $T_\nu$ between two successive zeros of $P_\nu$, and let
+$d$ be the minimum. Then $d'(\nu)$ is positive for $a<0$, zero for $a=0$ and negative for $a>0$.
+\end{theorem}
+
+So the conjecture is true. If the zeros are counted from the right, then a minimum can be followed through all degrees:
+whenever $\nu-\mu$ passes an integer, a new zero enters at $-1$, but the old ones keep their numbers. For $j\ge1$ and
+$\nu>\mu+j$ let $a_j(\nu)$ be the minimum point of $T_\nu$ between the zeros number $j$ and $j+1$ from the right, and let
+$d_j(\nu)$ be the minimum. Figure~\ref{fig:path} shows an example of the following theorem.
+
+\begin{theorem}\label{thm:path}
+Let $\mu\ge0$ and $j\ge1$. The functions $a_j$ and $d_j$ are real analytic on $(\mu+j,\infty)$. The function $a_j$ is
+strictly increasing with the limits $-1$ and $1$ at the ends of this interval, and $a_j(\mu+2j)=0$. The function $d_j$ is
+strictly increasing on $(\mu+j,\mu+2j]$ and strictly decreasing on $[\mu+2j,\infty)$, with $d_j(\mu+2j)=1$ and the limit
+$0$ at both ends.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=2.5cm]
+\draw (2,0) -- (14.3,0);
+\draw (2,0) -- (2,1.08);
+\foreach \x in {2,3,4,5,6,7,8,9,10,11,12,13,14}
+{\draw (\x,0) -- (\x,-0.03); \node[below] at (\x,-0.02) {\footnotesize$\x$};}
+\foreach \y in {0,0.5,1} {\draw (2,\y) -- (1.92,\y); \node[left] at (1.92,\y) {\footnotesize$\y$};}
+\node at (14.6,0) {$\nu$};
+\draw[thick] plot coordinates {(3,0) (3.005,0.123) (3.01,0.165) (3.02,0.224) (3.04,0.310) (3.07,0.403) (3.1,0.478) (3.15,0.576) (3.2,0.654)
+(3.3,0.770) (3.4,0.850) (3.55,0.929) (3.7,0.973) (3.85,0.994) (4,1) (4.25,0.988) (4.5,0.959) (4.75,0.922) (5,0.880)
+(5.25,0.837) (5.5,0.794) (5.75,0.752) (6,0.712) (6.25,0.674) (6.5,0.638) (6.75,0.605) (7,0.573) (7.5,0.516)
+(8,0.466) (8.5,0.422) (9,0.384) (9.5,0.350) (10,0.321) (10.5,0.295) (11,0.272) (11.5,0.251) (12,0.233) (12.5,0.216)
+(13,0.201) (13.5,0.188) (14,0.176)};
+\draw[thick] plot coordinates {(4,0) (4.005,0.064) (4.01,0.087) (4.02,0.119) (4.04,0.167) (4.07,0.223) (4.1,0.270) (4.15,0.338) (4.2,0.397)
+(4.3,0.497) (4.4,0.581) (4.55,0.684) (4.7,0.765) (4.85,0.829) (5,0.880) (5.25,0.940) (5.5,0.976) (5.75,0.995) (6,1)
+(6.25,0.996) (6.5,0.984) (6.75,0.967) (7,0.947) (7.25,0.924) (7.5,0.899) (7.75,0.873) (8,0.847) (8.25,0.820)
+(8.5,0.794) (8.75,0.768) (9,0.743) (9.5,0.694) (10,0.648) (10.5,0.605) (11,0.566) (11.5,0.530) (12,0.496)
+(12.5,0.465) (13,0.437) (13.5,0.411) (14,0.387)};
+\draw[thick] plot coordinates {(5,0) (5.005,0.041) (5.01,0.055) (5.02,0.076) (5.04,0.107) (5.07,0.144) (5.1,0.176) (5.15,0.224) (5.2,0.267)
+(5.3,0.344) (5.4,0.412) (5.55,0.503) (5.7,0.583) (5.85,0.652) (6,0.712) (6.25,0.796) (6.5,0.861) (6.75,0.910)
+(7,0.947) (7.25,0.972) (7.5,0.988) (7.75,0.997) (8,1) (8.25,0.998) (8.5,0.991) (8.75,0.982) (9,0.969) (9.25,0.955)
+(9.5,0.939) (9.75,0.922) (10,0.904) (10.25,0.885) (10.5,0.866) (10.75,0.847) (11,0.827) (11.5,0.788) (12,0.751)
+(12.5,0.714) (13,0.679) (13.5,0.645) (14,0.614)};
+\foreach \x/\y in {4/1,5/0.880,6/0.712,7/0.573,8/0.466,6/1,7/0.947,8/0.847,9/0.743,8/1,9/0.969,10/0.904}
+\fill (\x,\y) circle (1.5pt);
+\node[right] at (14,0.176) {\footnotesize$j=1$};
+\node[right] at (14,0.387) {\footnotesize$j=2$};
+\node[right] at (14,0.614) {\footnotesize$j=3$};
+\end{tikzpicture}
+\caption{The minima $d_1(\nu)$, $d_2(\nu)$, $d_3(\nu)$ for $\mu=2$. The dots mark some integral values of $\nu$, for which
+$P_\nu$ is a multiple of $1-x^2$ times the second derivative of a Legendre polynomial.}
+\label{fig:path}
+\end{figure}
+
+By a formula for $d'(\nu)$ in \cite{BRS}, Theorem~\ref{thm:main} is a lower bound for the integral of $P_\nu^2$ from $a$
+to $1$. In the open case this bound has to be good: for $\mu=200$, $\nu=1000$ and $j=1$ the integral is only $1.156$ times
+as large as necessary. We find it with the help of quadratic polynomials $W$ for which the integral of $WP_\nu^2$ is known
+explicitly.
+
+\section{The minimum points}\label{sec:points}
+
+Let $\mu\ge0$, $\nu\ge\mu+1$, $P=P_\nu$, $T=T_\nu$, and from now on
+\[
+  s=1-x^2,\quad n=\nu+\tfrac12,\quad m=\mu+\tfrac12,\quad \lambda=\nu(\nu+1)=n^2-\tfrac14,\quad
+  \omega=(\nu-\mu)(\nu+\mu+1)=n^2-m^2>0.
+\]
+By \cite[(14.2.2), (14.10.4), (14.10.5)]{DLMF} we have, with the derivative in $x$,
+\begin{align}
+  &(sP')'+(\lambda-\mu^2/s)P=0,\label{eq:ode}\\
+  &sP_\nu'=(\nu-\mu)P_{\nu-1}-\nu xP_\nu=-(\nu+\mu+1)P_{\nu+1}+(\nu+1)xP_\nu.\label{eq:rec}
+\end{align}
+Where $P\ne0$, let $\rho=sP'/P-x/2$. Then $(\nu-\mu)P_{\nu-1}/P=nx+\rho$ and $(\nu+\mu+1)P_{\nu+1}/P=nx-\rho$ by
+\eqref{eq:rec}. The product of these two equations is $\omega(1-T)=n^2x^2-\rho^2$. With \eqref{eq:ode} we get
+\begin{equation}\label{eq:T}
+  \omega T=\rho^2+n^2s-m^2,\qquad s\rho'=-\omega T-x\rho-m.
+\end{equation}
+Let $F=(\omega T+m)\rho+(\omega T+m^2)x$. By differentiation we get from \eqref{eq:T}
+\begin{equation}\label{eq:F}
+  \omega sT'=-2F,\qquad sF'=-\omega T(\omega T+2\mu)-(2\rho+3x)F,
+\end{equation}
+where for the second equation the sum $-(\omega T+m)x\rho-(\omega T+m^2)x^2$ is written as $-xF$. At every critical point of
+$T$ with $T>0$ we have $F=0$ and $\omega s^2T''=-2sF'=2\omega T(\omega T+2\mu)>0$. So all these points are strict local
+minima.
+
+\begin{lemma}\label{lem:points}
+Between two successive zeros of $P$ we have $T>0$, and $T$ has exactly one critical point $a$, a minimum point. With
+$\beta=\omega T(a)>0$ and $\varphi=(\beta+m^2)/(\beta+m)$ we have
+\begin{align}
+  \rho(a)&=-a\varphi,\qquad \beta=a^2\varphi^2+n^2(1-a^2)-m^2,\label{eq:rho}\\
+  \omega(1-a^2)-\beta&=a^2(m^2-\varphi^2),\qquad \varphi\beta(\beta+2\mu)=(1-a^2)(\beta+m)(n^2-\varphi^2),\label{eq:beta}\\
+  m-\varphi&=\beta(m-1)/(\beta+m),\qquad \varphi-1=m(m-1)/(\beta+m).\label{eq:phi}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+All this is in \cite{BRS}, partly in another form. Let $c$ be a zero of $T$. By \eqref{eq:T},
+$\rho(c)^2=m^2-n^2(1-c^2)<m^2c^2$, so $c\ne0$, and $F(c)=m(\rho(c)+mc)$ has the sign of $c$. By \eqref{eq:F}, $T'(c)$ has the
+sign of $-c$. So to the right of a positive zero $T$ is negative and cannot become positive again, and the same is true to
+the left of a negative zero. But $T$ tends to $+\infty$ at the zeros of $P$, because $P_{\nu-1}P_{\nu+1}=-s^2P'^2/\omega<0$
+there by \eqref{eq:rec}. So $T>0$ between them. As all critical points are strict local minima, there is only one. The
+equations \eqref{eq:rho} follow from $F(a)=0$ and \eqref{eq:T}, and this gives the first equation in \eqref{eq:beta}. The
+equations \eqref{eq:phi} follow from the definition of $\varphi$. Finally
+$(1-a^2)(n^2-\varphi^2)=\beta+m^2-\varphi^2=\varphi(\beta+m-\varphi)$ and
+$(\beta+m)(\beta+m-\varphi)=(\beta+m)^2-(\beta+m^2)=\beta(\beta+2\mu)$.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma 3.6]{BRS}}]\label{lem:degree}
+The minimum point $a$ and the minimum $d=T(a)$ are real analytic functions of $\nu$, and with
+$I=P(a)^{-2}\int_a^1P(x)^2\,dx$ we have
+\begin{equation}\label{eq:E}
+  d'(\nu)=-\frac{2na}{\omega^2}\,E,\qquad E=2\omega\varphi I-a(m^2-\varphi^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As $P_\nu(x)$ is analytic in $x$ and $\nu$ and $T''(a)\ne0$, the implicit function theorem shows that $a$ is analytic. Let
+$w=\partial P/\partial\nu$. The derivative of \eqref{eq:ode} in $\nu$ is $(sw')'+(\lambda-\mu^2/s)w+2nP=0$, so
+$(s(Pw'-P'w))'=-2nP^2$. For $x\to1$ we have $P=c\,(1-x)^{\mu/2}(1+O(1-x))$ with a number $c$ that does not depend on $\nu$. So
+$w=O((1-x)^{\mu/2+1})$, and $s(Pw'-P'w)$ tends to $0$. It follows that
+\begin{equation}\label{eq:rhonu}
+  \frac{\partial\rho}{\partial\nu}=\frac{s(Pw'-P'w)}{P^2}=\frac{2n}{P(x)^2}\int_x^1P(y)^2\,dy.
+\end{equation}
+As $T'(a)=0$, we have $d'(\nu)=\partial T/\partial\nu$ at $x=a$. By \eqref{eq:T},
+$2nT+\omega\,\partial T/\partial\nu=2\rho\,\partial\rho/\partial\nu+2ns$. At $x=a$ this gives
+$\omega^2d'(\nu)=2n\,(2\omega\rho(a)I+\omega(1-a^2)-\beta)$, and \eqref{eq:E} follows from \eqref{eq:rho} and
+\eqref{eq:beta}.
+\end{proof}
+
+So Theorem~\ref{thm:main} says that $E>0$ if $a\ne0$. We show that $E>0$ for every minimum point. If $a\ge0$ and
+$\mu\le1/2$, this is clear, because $m^2-\varphi^2\le0$ by \eqref{eq:phi}. For $a\le0$ we repeat the argument of \cite{BRS}.
+Let $g=sP'+\mu xP$. By \eqref{eq:ode}, $(Pg)'=g^2/s-\omega P^2$. The product $Pg$ tends to $0$ for $x\to1$, and
+$g(a)/P(a)=\rho(a)+a/2+\mu a=a(m-\varphi)$. So $\omega I=a(m-\varphi)+J$ with $J=P(a)^{-2}\int_a^1g^2/s\,dx>0$, and
+$E=2\varphi J-a(m-\varphi)^2>0$. It remains to show that $E>0$ if $\mu>1/2$ and $a>0$.
+
+\section{An integral of $P^2$}\label{sec:integral}
+
+\begin{lemma}\label{lem:L}
+Let $p$ be a real number and $v=sP'$. For
+\begin{align*}
+  L&=\bigl((p-x)(\lambda s-\mu^2)+xs\bigr)P^2+sPv+(p-x)v^2,\\
+  W&=2\omega+2(m-1)+2\lambda px-(4\lambda-3)x^2
+\end{align*}
+we have $L'=-WP^2$ on $(-1,1)$.
+\end{lemma}
+
+\begin{proof}
+We have $P'=v/s$, $v'=-(\lambda-\mu^2/s)P$ and $s'=-2x$. In $L'$ the terms with $v^2$ are $v^2$ and $-v^2$. The coefficient
+of $Pv$ is $2((p-x)(\lambda s-\mu^2)+xs)/s-2x-2(p-x)(\lambda-\mu^2/s)=0$. The coefficient of $P^2$ is
+$-2(\lambda s-\mu^2)-2\lambda x(p-x)+s-2x^2$, and this is $-W$, because $2\omega+2(m-1)=2\lambda-2\mu^2-1$.
+\end{proof}
+
+Let $\mu>1/2$. For $x\to1$ both $P$ and $v$ are $O((1-x)^{\mu/2})$, so $L$ tends to $0$. Since $\lambda>15/4$, the
+polynomial $W$ has its maximum $W_0$ at one point only. So for all $a\in(-1,1)$
+\begin{equation}\label{eq:bound}
+  L(a)=\int_a^1WP^2\,dx<W_0\int_a^1P^2\,dx,\qquad W_0=2\omega+2(m-1)+\frac{\lambda^2p^2}{4\lambda-3}>0.
+\end{equation}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $\mu>1/2$ and let $a>0$ be a minimum point. Then $m>1$, $n>m+1$, $0<a<1$, and $1<\varphi<m$ by \eqref{eq:phi}.
+By \eqref{eq:rho}, $v(a)/P(a)=\rho(a)+a/2=a/2-a\varphi$. So $L(a)/P(a)^2=(p-a)S+(1-a^2)(3a/2-a\varphi)$ with
+\[
+  S=\lambda(1-a^2)-\mu^2+\bigl(\tfrac a2-a\varphi\bigr)^2=\beta+m-\varphi a^2-\tfrac12(1-a^2),
+\]
+where we have used $\lambda=n^2-1/4$, $\mu^2=m^2-m+1/4$ and \eqref{eq:rho}. As $\varphi(\beta+m)=\beta+m^2=
+a^2\varphi^2+n^2(1-a^2)$, this gives $\varphi S=(1-a^2)(n^2-\varphi/2)$ and
+\begin{equation}\label{eq:B}
+  \varphi L(a)=(1-a^2)\,B\,P(a)^2,\qquad B=(p-a)\bigl(n^2-\tfrac\varphi2\bigr)+a\varphi\bigl(\tfrac32-\varphi\bigr).
+\end{equation}
+
+Let $Y=a^2(m-1)(m+\varphi)/(\beta+m)>0$ and $Z=1+1/Y>1$. By \eqref{eq:beta} and \eqref{eq:phi},
+$\omega(1-a^2)-\beta=a^2(m-\varphi)(m+\varphi)=\beta Y$. So $a(m^2-\varphi^2)=\beta Y/a$ and $\omega(1-a^2)=\beta(1+Y)$. By
+\eqref{eq:bound} and \eqref{eq:B} we have $2\omega\varphi I>2\omega(1-a^2)B/W_0=2\beta(1+Y)B/W_0$. So $E>0$ follows if for
+some $p$
+\begin{equation}\label{eq:goal}
+  2aZB\ge W_0.
+\end{equation}
+
+We choose $p=(4\lambda-3)aZ/\lambda$. Then $W$ has its maximum at $aZ>a$, and the last term of $W_0$ is
+$(4\lambda-3)a^2Z^2$. By \eqref{eq:rho} and the definition of $Z$ we have $\omega=\beta+a^2(n^2-\varphi^2)$ and
+$\beta+m=a^2(m-1)(m+\varphi)(Z-1)$. We insert this into $W_0$ and collect the powers of $Z$. The result is
+$2aZB-W_0=a^2\Psi(Z)$ with
+\begin{align*}
+  \Psi(Z)&=cZ^2-2(n^2-2\varphi+\varphi^2)Z-2(n^2-\varphi^2)-2(m-1)(m+\varphi)(Z-1)+\frac2{a^2},\\
+  c&=(4\lambda-3)\,\frac{\lambda+\frac12-\varphi}\lambda=4\lambda-1-4\varphi+\frac{3(\varphi-\frac12)}\lambda.
+\end{align*}
+As $n^2=\lambda+1/4$, $a<1$ and $\varphi>1$, we have
+\[
+  \Psi(1)=c-4n^2+4\varphi+\frac2{a^2}=\frac2{a^2}-2+\frac{3(\varphi-\frac12)}\lambda>0.
+\]
+Since $n>m+1$, we have $\lambda>(m+1)^2-1/4>m>\varphi$ and hence $c>0$. So for $Z\ge1$
+\begin{align*}
+  \Psi'(Z)\ge\Psi'(1)&=2c-2(n^2-2\varphi+\varphi^2)-2(m-1)(m+\varphi)\\
+  &>6\lambda-\tfrac52-4\varphi-2\varphi^2-2(m-1)(m+\varphi).
+\end{align*}
+Here $4\varphi+2\varphi^2+2(m-1)(m+\varphi)<4m+2m^2+4m(m-1)=6m^2$ and $6\lambda>6(m+1)^2-\frac32$. So
+$\Psi'(Z)>12m+2>0$, and $\Psi(Z)>0$ for all $Z\ge1$. This proves \eqref{eq:goal} and Theorem~\ref{thm:main}.\qed
+
+\section{Proof of Theorem~\ref{thm:path}}\label{sec:path}
+
+The hypergeometric function in \eqref{eq:def} is analytic in $\nu$ and in $x\in(-1,1]$, is $1$ at $x=1$, and has the same
+simple zeros in $(-1,1)$ as $P_\nu$. So the zeros, counted from the right, are analytic functions of $\nu$, and the zeros
+number $j$ and $j+1$ both exist exactly for $\nu>\mu+j$. By Lemma~\ref{lem:degree}, $a_j$ and $d_j$ are analytic.
+
+\emph{The minimum points move to the right.} The function $F$ in \eqref{eq:F} vanishes at $x=a=a_j(\nu)$. There
+$\partial F/\partial x=-\beta(\beta+2\mu)/(1-a^2)$. By \eqref{eq:T} and \eqref{eq:rhonu} we have
+$\partial(\omega T)/\partial\nu=2n(2\rho I+s)$ and $\partial\rho/\partial\nu=2nI$ at this point. So
+$\partial F/\partial\nu=2nH$ with $H=(2\rho I+s)(\rho+x)+(\beta+m)I$. Since $\rho=-a\varphi$, we get
+\begin{equation}\label{eq:aprime}
+  a_j'(\nu)=\frac{2n(1-a^2)}{\beta(\beta+2\mu)}\,H,\qquad H=KI+a(1-a^2)(1-\varphi),\qquad
+  K=\beta+m-2a^2\varphi(1-\varphi).
+\end{equation}
+We have $K>0$. This is clear for $\varphi\ge1$, and otherwise $\varphi(1-\varphi)\le1/4$ and $K\ge\beta+m-1/2>0$. If
+$a(1-\varphi)\ge0$, then $H>0$. Let $a(1-\varphi)<0$. Then $a(m-1)>0$ by \eqref{eq:phi}. We multiply $H$ by
+$2\omega\varphi$ and insert $2\omega\varphi I=E+a(m^2-\varphi^2)$ and $\omega(1-a^2)=\beta+a^2(m^2-\varphi^2)$. The terms
+with $a^3$ cancel, and $2\omega\varphi H=KE+aM$ with
+\[
+  M=(\beta+m)(m^2-\varphi^2)+2\varphi(1-\varphi)\beta=\beta(m-1)\Bigl(m+\varphi-\frac{2m\varphi}{\beta+m}\Bigr)
+   =\frac{\beta^2(m-1)}{(\beta+m)^2}\bigl((m+1)\beta+m(3m-1)\bigr)
+\]
+by \eqref{eq:phi} and the definition of $\varphi$. As $m\ge1/2$, we have $aM>0$. So $H>0$ in all cases, because $E>0$ for
+every minimum point.
+
+\emph{The center.} For $\nu=\mu+2j$ the function $P_\nu$ is even and has $2j$ zeros. So the zeros number $j$ and $j+1$ are
+$\pm y$ for some $y>0$, and as $T_\nu$ is even, too, its only minimum point between them is $0$. There $\rho=0$ and
+$\omega T_\nu(0)=n^2-m^2=\omega$. So $a_j(\mu+2j)=0$ and $d_j(\mu+2j)=1$. As $a_j$ increases, it is negative before and
+positive afterwards, and Theorem~\ref{thm:main} gives the monotonicity of $d_j$.
+
+\emph{Large degrees.} By \eqref{eq:ode} and Sturm's comparison theorem the number of zeros of $P_\nu$ in every fixed
+subinterval of $(-1,1)$ tends to infinity with $\nu$. So $a_j(\nu)\to1$. As $\varphi$ lies between $1$ and $m$,
+\eqref{eq:rho} gives $d_j=\beta/\omega\le(1+m^2+n^2(1-a_j^2))/\omega\to0$.
+
+\emph{The beginning.} Let $\nu_0=\mu+j$ and let $a_*$ be the limit of $a_j(\nu)$ for $\nu\to\nu_0$. It is enough to show
+that $a_*=-1$: as $\beta\le\omega$ and $n$ stay bounded and $\varphi\ge1/2$, we then have $\beta(\beta+2\mu)\to0$ by
+\eqref{eq:beta}, and $d_j=\beta/\omega\to0$. Suppose that $a_*>-1$. As $d_j$ is monotone, $\beta$ has a limit, and by
+\eqref{eq:beta} this limit is positive. The function $P_{\nu_0}$ has only $j$ zeros. Let $y$ be the smallest one. As they are
+simple, the zero number $j+1$ of $P_\nu$ tends to $-1$ for $\nu\to\nu_0$, and so $-1<a_*\le y$. Near $y$ we have
+$P_{\nu-1}P_{\nu+1}<0$ and $T_\nu>1$ for all $\nu$ close to $\nu_0$, while $d_j<1$ to the left of $\mu+2j$. So $a_*<y$, and
+by continuity $a_*$ is a critical point of $T_{\nu_0}$ with $T_{\nu_0}(a_*)>0$. We have seen that all such points are strict
+local minima. So if $x$ decreases from $a_*$ to $-1$, then $T_{\nu_0}(x)$ increases all the time. But $T_{\nu_0}$ is even,
+and it tends to $0$ for $x\to1$ by \eqref{eq:T}, because $\rho$ tends to $-m$ there. This is a contradiction.\qed
+
+\section{Programs and a question}\label{sec:programs}
+
+Two programs in Python accompany the paper. The proofs do not depend on them. The first one, \file{verify.py}, expands the
+algebraic identities of Sections~\ref{sec:points} to~\ref{sec:path} in exact arithmetic. For ten values of $\mu$ between $0$
+and $1000$ and for integers $N=\nu-\mu$ up to $7$, $8$ or $9$, where the functions are polynomials up to a common factor, it
+tests Theorem~\ref{thm:path} with the help of Sturm's theorem. The second one, \file{second\_check.py}, shares no code with
+it and compares \eqref{eq:E} and \eqref{eq:aprime} with difference quotients for real degrees. The dependence on the order
+seems to be simple as well.
+
+\emph{Question.} Let $j\ge1$, and let $N>j$ be a real number with $N\ne2j$. Is $d_j(\mu+N)$ a strictly increasing function
+of $\mu\ge0$?
+
+For example, $d_1(\mu+3)$ is $0.7959$ for $\mu=0$ and $0.8801$ for $\mu=2$. The numbers increased in all our tests, which are
+exact for integers $N\le7$ and the ten values of $\mu$ in \file{verify.py}, and numerical for $N=1.3$, $1.7$, $2.4$, $3.5$,
+$4.6$, $6.3$ and eight values of $\mu$ up to $40$.
+
+\section*{Acknowledgments}
+
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full
+responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{AB} I. Akta\c{s} and \'A. Baricz, Tur\'an type inequalities for oscillatory special functions, preprint, 2026.
+\href{https://arxiv.org/abs/2609.39008}{arXiv:2609.39008}.
+
+\bibitem{BRS} \'A. Baricz, M. M. Rudrappa and S. Singh, Tur\'an type inequalities for oscillatory Ferrers functions,
+preprint, version 2, 17 December 2026. \href{https://arxiv.org/abs/2612.23107v2}{arXiv:2612.23107v2}.
+
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, release 1.2.9 of 15 December 2026, edited by F. W. J. Olver
+and others. \url{https://dlmf.nist.gov/}.
+
+\bibitem{Sz} G. Szeg\H{o}, On an inequality of P. Tur\'an concerning Legendre polynomials, Bull. Amer. Math. Soc. 54 (1948),
+401-405. \href{https://doi.org/10.1090/S0002-9904-1948-09017-6}{doi:10.1090/S0002-9904-1948-09017-6}.
+
+\bibitem{Tu} P. Tur\'an, On the zeros of the polynomials of Legendre, \v{C}asopis P\v{e}st. Mat. Fys. 75 (1950), 113-122.
+\href{https://doi.org/10.21136/CPMF.1950.123879}{doi:10.21136/CPMF.1950.123879}.
+
+\end{thebibliography}
+
+\end{document}

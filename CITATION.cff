@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The minima of the normalized Turan expression of Ferrers functions"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  For Ferrers functions of the first kind of order -mu, Baricz, Rudrappa and Singh conjectured in December 2026 how the
+  smallest value of 1 - P_{nu-1} P_{nu+1} / P_nu^2 between two successive zeros of P_nu depends on the degree nu. This
+  repository has a paper that proves the conjecture for all orders and follows each of these minima through all degrees,
+  and two programs that check the formulas. Not peer reviewed. The programs are under the MIT License. The paper and the
+  text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - Ferrers functions
+  - Legendre polynomials
+  - ultraspherical polynomials
+  - Turan type inequality
