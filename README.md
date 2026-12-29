@@ -63,7 +63,7 @@ rounding.
 
 This takes less than a minute. It shares no code with the first program, computes Ferrers functions of real degree with at
 least 64 digits, and compares the formulas of the paper with difference quotients. The file [curves.json](curves.json) has the
-points of the figure in the paper. Both programs run on GitHub after every change.
+points of the figure in the paper.
 
 That the statements hold for all orders and degrees rests on the proofs in the paper, not on the programs.
 
