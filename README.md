@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.11699](https://hexagonmath.org/2612.11699).
 
 In December 2026 Á. Baricz, M. M. Rudrappa and S. Singh made a conjecture about Ferrers functions [1]. The paper in this
 repository, [paper.tex](paper.tex), proves it.
