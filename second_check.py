@@ -216,10 +216,23 @@ def figure():
     print('Figure 1: %d points computed again' % tested)
 
 
+def question():
+    "the question at the end of the paper, for N = nu - mu that is not an integer: the minimum grows with mu in all tests"
+    orders, rows = [Decimal(q) for q in ('0', '0.2', '0.5', '1', '2.5', '6', '15', '40')], 0
+    for N in (Decimal(q) for q in ('1.3', '1.7', '2.4', '3.5', '4.6', '6.3')):
+        for j in range(1, int(N) + 1):
+            row = [minimum(mu + N, mu, j)[1] for mu in orders]
+            need(all(y > x + Decimal('1e-9') for x, y in zip(row, row[1:])), 'the question of Section 6')
+            rows += 1
+    print('The question of Section 6, no proof: %d pairs (N, j), %d orders each, the minimum grows in all'
+          % (rows, len(orders)))
+
+
 if __name__ == '__main__':
     examples()
     cases()
     sharp()
     inequality()
     figure()
+    question()
     print('CONFIRMED')

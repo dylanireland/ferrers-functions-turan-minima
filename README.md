@@ -61,8 +61,9 @@ rounding.
 
     python3 second_check.py
 
-This takes less than a minute. It shares no code with the first program, computes Ferrers functions of real degree with at
-least 64 digits, and compares the formulas of the paper with difference quotients. The file [curves.json](curves.json) has the
+This takes about four minutes. It shares no code with the first program, computes Ferrers functions of real degree with at
+least 64 digits, and compares the formulas of the paper with difference quotients. It also tests the open question below for
+degrees whose difference to mu is not an integer. The file [curves.json](curves.json) has the
 points of the figure in the paper.
 
 That the statements hold for all orders and degrees rests on the proofs in the paper, not on the programs.
@@ -73,7 +74,7 @@ That the statements hold for all orders and degrees rests on the proofs in the p
   formula for the derivative with respect to the degree are from [1].
 - For Bessel functions I. Aktaş and Á. Baricz proved that the corresponding values fall if the order grows [3].
 - Not settled here: if mu grows and the difference between the degree and mu stays fixed, do the lowest values grow? They did in
-  all tests.
+  all tests of the two programs.
 
 How the work was made is stated in the Acknowledgments of the paper.
 
